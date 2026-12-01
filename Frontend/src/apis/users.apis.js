@@ -15,12 +15,41 @@ class User {
         try {
             const response = await axiosInstance.post("/v1/users/login", loginData);
             return response.data;
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Error logging in user:", error);
             throw error;
         }
-    }
+    };
+
+    getCurrentUser = async () => {
+        try {
+            const response = await axiosInstance.get("/v1/users/me");
+            return response.data;
+        } catch (error) {
+            console.error("Error fetching current user:", error);
+            throw error;
+        }
+    };
+
+    logoutUser = async () => {
+        try {
+            const response = await axiosInstance.post("/v1/users/logout");
+            return response.data;
+        } catch (error) {
+            console.error("Error logging out:", error);
+            throw error;
+        }
+    };
+
+    getAllUsers = async () => {
+        try {
+            const response = await axiosInstance.get("/v1/users/all");
+            return response.data;
+        } catch (error) {
+            console.error("Error fetching users:", error);
+            throw error;
+        }
+    };
 }
 
 

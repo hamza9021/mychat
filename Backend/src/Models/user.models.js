@@ -42,7 +42,6 @@ userSchema.pre("save", async function (next) {
             const hashedPassword = bcrypt.hashSync(this.password, salt);
             this.password = hashedPassword;
         }
-        next;
     } catch (error) {
         console.log(error);
         next(error);

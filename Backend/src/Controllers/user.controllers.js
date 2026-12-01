@@ -71,16 +71,16 @@ const loginUser = wrapperFunction(async (req, res) => {
 
     const isPasswordValid = await user.isPasswordMatch(password);
 
+    if (!isPasswordValid) {
+        throw new ApiError(401, "Invalid password");
+    }
+
     const { accessToken, refreshToken } = await generateAccessAndRefreshToken(
         user._id
     );
     const updatedUser = await User.findById(user._id).select(
         "-password -refreshToken"
     );
-
-    if (!isPasswordValid) {
-        throw new ApiError(401, "Invalid password");
-    }
 
     return res
         .cookie("accessToken", accessToken, cookiesOptions)
@@ -89,5 +89,28 @@ const loginUser = wrapperFunction(async (req, res) => {
         .json(new ApiResponse(200, updatedUser, "User Logged In Successfully"));
 });
 
+const getCurrentUser = wrapperFunction(async (req, res) => {
+    return res
+        .status(200)
+        .json(new ApiResponse(200, req.user, "Current user fetched successfully"));
+});
 
-export { registerUser, loginUser };
+const logoutUser = wrapperFunction(async (req, res) => {
+    return res
+        .clearCookie("accessToken", cookiesOptions)
+        .clearCookie("refreshToken", cookiesOptions)
+        .status(200)
+        .json(new ApiResponse(200, {}, "User logged out successfully"));
+});
+
+const getAllUsers = wrapperFunction(async (req, res) => {
+    const loggedInUserId = req.user._id;
+    const users = await User.find({ _id: { $ne: loggedInUserId } }).select(
+        "-password -refreshToken"
+    );
+    return res
+        .status(200)
+        .json(new ApiResponse(200, users, "Users fetched successfully"));
+});
+
+export { registerUser, loginUser, getCurrentUser, logoutUser, getAllUsers };
