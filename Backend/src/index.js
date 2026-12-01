@@ -1,3 +1,4 @@
+import "dotenv/config";
 import http from "http";
 import connectDB from "./db/db.js";
 import app from "./app.js";

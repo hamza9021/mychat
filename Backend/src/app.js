@@ -5,6 +5,7 @@ dotenv.config({ path: "./.env" });
 import cookieParser from "cookie-parser";
 
 const app = express();
+app.set("trust proxy", 1);
 
 
 import { userRouter } from "./Routes/user.routes.js";

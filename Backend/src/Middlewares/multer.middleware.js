@@ -1,11 +1,15 @@
 import multer from "multer";
+import fs from "fs";
+
+const tempDir = "./Public/temp";
+fs.mkdirSync(tempDir, { recursive: true });
 
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        cb(null, "./Public/temp");
+        cb(null, tempDir);
     },
     filename: function (req, file, cb) {
-        cb(null, file.originalname);
+        cb(null, `${Date.now()}-${file.originalname}`);
     },
 });
 

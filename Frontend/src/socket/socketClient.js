@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 
-// Backend URL where Socket.io is listening
-const SOCKET_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+// Backend URL where Socket.io is listening (undefined falls back to same-origin behind Nginx)
+const SOCKET_URL = import.meta.env.VITE_BACKEND_URL || undefined;
 
 /**
  * Socket client configuration
